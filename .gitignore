@@ -1,0 +1,5 @@
+.pio/
+.cache/
+.ruff_cache/
+__pycache__/
+compile_commands.json
