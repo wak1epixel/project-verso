@@ -1,37 +1,15 @@
-import subprocess
+import sys
 
-
-def get_metadata(key):
-    metadata = subprocess.run(
-        ["playerctl", "-p", "spotify", "metadata", key], capture_output=True, text=True
-    )
-    data = metadata.stdout.strip()
-    return data
-
-
-def get_length():
-    length = get_metadata("mpris:length")
-    if length == "":
-        return 0
-    return int(length) / 1_000_000
-
-
-def get_state():
-    parts = "{{status}}|{{mpris:trackid}}|{{position}}"
-    result = subprocess.run(
-        ["playerctl", "-p", "spotify", "metadata", "--format", parts],
-        capture_output=True,
-        text=True,
-    )
-    if result.stdout == "":
-        return "", "", 0
-    status, song, position = result.stdout.strip().split("|")
-    if position == "":
-        position = 0
-    return status, song, int(position) / 1_000_000
+if sys.platform == "win32":
+    from song_windows import get_cover_bytes, get_length, get_metadata, get_state
+else:
+    from song_linux import get_cover_bytes, get_length, get_metadata, get_state
 
 
 if __name__ == "__main__":
     print("Title:", get_metadata("title"))
     print("Artist:", get_metadata("artist"))
-    print("Cover URL:", get_metadata("mpris:artUrl"))
+    print("Album:", get_metadata("album"))
+    print("Length:", get_length())
+    print("Cover size in bytes:", len(get_cover_bytes()))
+    print("State:", get_state())

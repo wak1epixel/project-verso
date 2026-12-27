@@ -30,7 +30,7 @@ BAR_HEIGHT = 3
 
 def get_cover_or_black():
     try:
-        return get_cover(get_metadata("mpris:artUrl"), COVER_SIZE)
+        return get_cover(COVER_SIZE)
     except (OSError, ValueError) as error:
         print("Could not get the cover:", error)
         return Image.new("RGB", (COVER_SIZE, COVER_SIZE), "black")

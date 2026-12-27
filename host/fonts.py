@@ -1,15 +1,23 @@
 import os
+import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
-MAIN_FILE = "/usr/share/fonts/TTF/Iosevka-SemiBold.ttc"
-OTHER_LANGUAGE_FILES = [
-    HERE + "/font_files/SarasaUiJ-SemiBold.ttf",
-    "/usr/share/fonts/noto/NotoSansThai-Bold.ttf",
-    "/usr/share/fonts/noto/NotoSansArabic-Bold.ttf",
-    "/usr/share/fonts/noto/NotoSansHebrew-Bold.ttf",
-    "/usr/share/fonts/noto/NotoSansDevanagari-Bold.ttf",
-]
+SARASA_FILE = HERE + "/font_files/SarasaUiJ-SemiBold.ttf"
+
+if sys.platform == "win32":
+    USER_FONTS = os.path.expandvars("%LOCALAPPDATA%/Microsoft/Windows/Fonts/")
+    MAIN_FILE = USER_FONTS + "SGr-Iosevka-Regular.ttc"
+    OTHER_LANGUAGE_FILES = [
+        SARASA_FILE,
+        "C:/Windows/Fonts/LeelawUI.ttf",
+    ]
+else:
+    MAIN_FILE = "/usr/share/fonts/TTF/Iosevka-SemiBold.ttc"
+    OTHER_LANGUAGE_FILES = [
+        SARASA_FILE,
+        "/usr/share/fonts/noto/NotoSansThai-Bold.ttf",
+    ]
 
 FONT_FILES = [MAIN_FILE]
 for file in OTHER_LANGUAGE_FILES:

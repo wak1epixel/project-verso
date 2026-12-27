@@ -8,7 +8,8 @@ small display board program for spotify
 - follows song changes, pausing and skipping
 - supports different languages, because the display is drawn in python, but still needs the fonts
 - If there's no lyrics (in LRCLIB), then it just shows Mewo from OMORI (she's sleeping)
-- linux only for now, since it relies on playerctl
+- now works on both linux (playerctl) and windowss (winrt)
+- doesn't need a spotify login or API key
 
 ## diagrams
 
@@ -41,14 +42,20 @@ The other display pins are not used.
 
 ## setup
 
-Needs Linux and the Spotify desktop app. I built it on Arch, where these are the packages:
+Needs Spotify. I initially built it on Arch, where these are the packages:
 
 ```
 sudo pacman -S playerctl python-pillow python-pyserial platformio-core platformio-core-udev ttc-iosevka
 ```
 
-- on another system, set the path to Iosevka in `host/fonts.py`
-- if the board is not on `/dev/ttyACM0`, change `PORT` in `host/screen.py` (and `ttyACM0` in the service file below)
+On windows:
+
+```
+python -m pip install pillow pyserial platformio winrt-Windows.Media.Control winrt-Windows.Storage.Streams
+```
+- it uses `SGr-Iosevka-Regular.ttc` from [Iosevka](https://github.com/be5invis/Iosevka/releases), so install that font first
+
+- if the board is not on `/dev/ttyACM0` (which is `COM3` on Windows), change `PORT` in `host/screen.py` (and `ttyACM0` in the service file below)
 
 **1. Upload the firmware** (only once)
 
@@ -92,6 +99,8 @@ systemctl --user enable --now verso
 ```
 
 Now it starts when you log in or plug in the board. Before uploading firmware again, stop it with `systemctl --user stop verso`.
+
+On windows, u can make a shortcut that runs `pythonw.exe` with the path to `host/verso.py` and put it in the `shell:startup` folder.
 
 ## folders
 

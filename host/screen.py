@@ -4,7 +4,7 @@ import time
 import serial
 from PIL import ImageChops
 
-PORT = "/dev/ttyACM0"
+PORT = "COM3" if sys.platform == "win32" else "/dev/ttyACM0"
 BAUD = 921600
 STRIP_ROWS = 16
 

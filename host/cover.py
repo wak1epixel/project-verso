@@ -1,13 +1,11 @@
 import io
-import urllib.request
 
 from PIL import Image, ImageDraw
+from song import get_cover_bytes
 
 
-def get_cover(url, size):
-    response = urllib.request.urlopen(url, timeout=10)
-    image_bytes = response.read()
-    picture = Image.open(io.BytesIO(image_bytes))
+def get_cover(size):
+    picture = Image.open(io.BytesIO(get_cover_bytes()))
     picture = picture.convert("RGB")
     return picture.resize((size, size))
 
